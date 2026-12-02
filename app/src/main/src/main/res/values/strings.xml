@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Macro</string>
+    <string name="service_desc">Detecta tus toques y ejecuta clicks/gestos automáticos mediante círculos flotantes.</string>
+</resources>
