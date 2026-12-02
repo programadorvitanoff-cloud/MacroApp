@@ -36,9 +36,8 @@ class MainActivity : Activity() {
         col.addView(TextView(this).apply {
             textSize = 14f
             setPadding(0, 32, 0, 0)
-            text = "Panel: ＋ círculo manual · 📍 círculo en tu último click detectado · ⏺ grabar (tus toques se vuelven círculos) · ▶ reproducir · 🔁 bucle · ⏱ intervalo · 🗑 borrar · ✕ cerrar.
-
-" +
+            text = "Panel: ＋ círculo manual · 📍 círculo en tu último click detectado · " +
+                "⏺ grabar (tus toques se vuelven círculos) · ▶ reproducir · 🔁 bucle · ⏱ intervalo · 🗑 borrar · ✕ cerrar.\n\n" +
                 "Arrastra los círculos para moverlos. Mantén presionado un círculo para borrarlo."
         })
         setContentView(col)
