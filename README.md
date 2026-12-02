@@ -1,21 +1,31 @@
-# MacroApp para Android
+# MacroApp v2
 
-Aplicación de macros táctiles con un panel flotante. Permite crear puntos de toque manualmente o grabar toques y gestos para reproducirlos, con intervalos y bucle opcional.
+Aplicación Android para crear y reproducir macros con un panel flotante. Desarrollada con Kotlin, Jetpack Compose y un servicio de accesibilidad.
 
-## Crear el APK
+## Requisitos
 
-1. Abre la pestaña **Actions** del repositorio.
-2. Selecciona **Build APK** y pulsa **Run workflow**.
-3. Cuando termine, abre la ejecución y descarga el artefacto **macro-apk**. Dentro está `app-debug.apk`.
+- Android 8.0 (API 26) o posterior.
+- Para compilar: JDK 17, Android SDK y Gradle 8.10.2.
 
-El flujo también se inicia automáticamente al subir cambios. La compilación usa Java 17 y Gradle 8.9.
+## Compilar
 
-## Instalación y permiso
+```sh
+gradle assembleDebug
+```
 
-Instala `app-debug.apk` en Android. Para usar las macros, abre la aplicación, activa su servicio en **Accesibilidad** y luego muestra el panel flotante.
+El APK de depuración se genera en `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions también compila el proyecto y publica el APK en la sección **Releases** del repositorio después de cada push a `main` o `master`.
 
-El servicio observa eventos de toque/click de otras aplicaciones, lee la etiqueta accesible del elemento y el nombre del paquete, y puede ejecutar gestos en pantalla. Android requiere el permiso de accesibilidad para estas funciones. Actívalo solo si confías en esta aplicación.
+## Permiso de accesibilidad
 
-## Colabora
+Para registrar y reproducir acciones, Android pide habilitar el servicio de accesibilidad de MacroApp. El servicio recibe eventos de clic y clic prolongado de otras apps, y usa el nombre accesible del elemento, el paquete de la app y sus coordenadas para preparar las macros. El panel flotante se usa para controlar la reproducción.
 
-¡Las contribuciones son bienvenidas! Abre un *issue* con ideas o problemas, o crea un *fork* y envía un *pull request* con tus cambios.
+## Colaborar
+
+¡Las contribuciones son bienvenidas! Puedes hacer un fork, crear una rama con tus cambios y abrir un Pull Request para proponerlos:
+
+1. Haz clic en **Fork** en GitHub.
+2. Crea una rama para tu cambio.
+3. Sube tus commits a esa rama.
+4. Abre un **Pull Request** hacia `main` y describe qué cambiaste.
+
+También puedes abrir un issue para reportar un error o proponer una mejora.
